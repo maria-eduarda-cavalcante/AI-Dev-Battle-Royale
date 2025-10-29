@@ -1,0 +1,15 @@
+# Dockerfile QUEBRADO - produção em PÂNICO!
+FROM node:14-alpine
+WORKDIR /app
+
+# PROBLEMA 1: Sem package.json copy otimizado
+COPY . .
+RUN npm install --production
+
+# PROBLEMA 2: Sem variáveis de ambiente
+# PROBLEMA 3: Porta hardcoded
+EXPOSE 3000
+
+# PROBLEMA 4: Sem healthcheck
+# PROBLEMA 5: Comando não otimizado
+CMD ["npm", "start"]

@@ -1,0 +1,15 @@
+# docker-compose.yml - NÃO FUNCIONA!
+version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    # PROBLEMA 9: Sem networks
+    # PROBLEMA 10: Sem volumes para dados persistentes
+    # PROBLEMA 11: Sem restart policy
+  
+  database:
+    image: postgres:13
+    # PROBLEMA 12: Sem environment variables
+    # PROBLEMA 13: Sem persistent volume
